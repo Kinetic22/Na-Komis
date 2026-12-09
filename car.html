@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобіль - Na Komis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- спочатку дані і сторінка авто, потім форма і головний файл -->
+  <script src="js/cars-data.js" defer></script>
+  <script src="js/cars.js" defer></script>
+  <script src="js/car-page.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<!-- Шапка -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <h1><a href="index.html"><img class="logo-img" src="img/logo.jpg" alt="Na Komis"></a></h1>
+      </div>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <ul>
+          <li><a href="index.html">Про нас</a></li>
+          <li><a class="current" href="cars.html">Автомобілі</a></li>
+          <li><a href="conditions.html">Умови комісії</a></li>
+          <li><a href="steps.html">Як здати авто</a></li>
+          <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <!-- вміст створює js/car-page.js за id з адреси (car.html?id=...) -->
+    <section id="carDetail" class="section"></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2>Контакти</h2>
+        <address>
+          <p>Місто: Гданськ</p>
+          <p>Телефон: <a href="tel:+48883955890">+48883955890</a></p>
+          <p>Пошта: <a href="mailto:nakomis@gmail.com">nakomis@gmail.com</a></p>
+        </address>
+      </div>
+      <div>
+        <p>Графік роботи: пн-пт 9:00-18:00, сб 10:00-15:00, нд - вихідний.</p>
+        <p class="copyright">&copy; 2026 Na Komis. Усі права захищені.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- модальне вікно, форма завантажується з modal-form.html -->
+  <div id="modal" class="modal">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Запит на послугу">
+      <button id="closeModal" class="modal-close" type="button">Закрити</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</body>
+</html>

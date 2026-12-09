@@ -1,0 +1,40 @@
+<!-- форма запиту, завантажується у модальне вікно через fetch -->
+<h2>Запит на послугу</h2>
+<!-- novalidate - перевірку робить modal.js, а не браузер -->
+<form id="requestForm" class="request-form" novalidate>
+  <div class="form-group">
+    <label for="firstName">Ім'я</label>
+    <input type="text" id="firstName" name="firstName" placeholder="Введіть ім'я" required>
+  </div>
+  <div class="form-group">
+    <label for="lastName">Прізвище</label>
+    <input type="text" id="lastName" name="lastName" placeholder="Введіть прізвище" required>
+  </div>
+  <div class="form-group">
+    <label for="email">Електронна пошта</label>
+    <input type="email" id="email" name="email" placeholder="name@gmail.com" required>
+  </div>
+  <div class="form-group">
+    <label for="phone">Телефон</label>
+    <input type="tel" id="phone" name="phone" placeholder="+48 123 456 789" required>
+  </div>
+  <div class="form-group">
+    <label for="service">Послуга</label>
+    <select id="service" name="service" required>
+      <option value="">Оберіть послугу</option>
+      <option value="commission">Здати авто на комісію</option>
+      <option value="buy">Купівля авто з майданчика</option>
+      <option value="viewing">Запис на перегляд авто</option>
+      <option value="quick">Швидкий продаж</option>
+      <option value="other">Інше питання</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="message">Зміст запиту</label>
+    <textarea id="message" name="message" rows="4" placeholder="Опишіть ваше питання або авто (марка, рік, пробіг)" required></textarea>
+  </div>
+  <div class="form-buttons">
+    <button type="submit" class="btn btn-red submit-button">Надіслати запит</button>
+    <button type="button" class="btn btn-outline clear-button">Очистити форму</button>
+  </div>
+</form>

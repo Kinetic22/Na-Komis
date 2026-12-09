@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Умови комісії - Na Komis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/modal.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<!-- Шапка -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <h1><a href="index.html"><img class="logo-img" src="img/logo.jpg" alt="Na Komis"></a></h1>
+      </div>
+      <nav class="main-nav" aria-label="Основна навігація">
+        <ul>
+          <li><a href="index.html">Про нас</a></li>
+          <li><a href="cars.html">Автомобілі</a></li>
+          <li><a class="current" href="conditions.html">Умови комісії</a></li>
+          <li><a href="steps.html">Як здати авто</a></li>
+          <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <h2>Умови комісії</h2>
+      <figure class="table-box reveal reveal-down-to-up">
+        <table>
+          <tr>
+            <th scope="row">Комісія майданчика</th>
+            <td>5-10% від ціни продажу, але не менше 1 500 zł</td>
+          </tr>
+          <tr>
+            <th scope="row">Строк договору</th>
+            <td>60 днів</td>
+          </tr>
+          <tr>
+            <th scope="row">Зберігання на майданчику</th>
+            <td>Безкоштовно</td>
+          </tr>
+          <tr>
+            <th scope="row">Мийка та фото для оголошення</th>
+            <td>Входять у комісію</td>
+          </tr>
+        </table>
+      </figure>
+    </section>
+    <!-- два варіанти продажу -->
+    <section class="section">
+      <h2>Варіанти продажу</h2>
+      <ul class="features">
+        <li class="feature reveal reveal-down-to-up">
+          <h3>Швидкий продаж</h3>
+          <p>Майданчик забирає авто одразу, без очікування і без огляду на СТО. Це швидко, але ціна буде набагато нижча, ніж при продажу на комісії.</p>
+        </li>
+        <li class="feature reveal reveal-down-to-up delay-2">
+          <h3>Продаж на комісії</h3>
+          <p>Власник називає приблизну ціну, яку хоче отримати, а майданчик додає до неї свою комісію і виставляє авто на продаж. Договір укладається на 60 днів.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2>Контакти</h2>
+        <address>
+          <p>Місто: Гданськ</p>
+          <p>Телефон: <a href="tel:+48883955890">+48883955890</a></p>
+          <p>Пошта: <a href="mailto:nakomis@gmail.com">nakomis@gmail.com</a></p>
+        </address>
+      </div>
+      <div>
+        <p>Графік роботи: пн-пт 9:00-18:00, сб 10:00-15:00, нд - вихідний.</p>
+        <p class="copyright">&copy; 2026 Na Komis. Усі права захищені.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- модальне вікно, форма завантажується з modal-form.html -->
+  <div id="modal" class="modal">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Запит на послугу">
+      <button id="closeModal" class="modal-close" type="button">Закрити</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</body>
+</html>
