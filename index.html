@@ -5,16 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Na Komis - комісійний продаж вживаних автомобілів у Гданську</title>
   <meta name="description" content="Комісійний майданчик Na Komis у Гданську: продаж вживаних легкових автомобілів та прийом авто на комісію.">
-  <!-- підключення зовнішнього файлу стилів -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- спочатку дані і картки авто, потім форма і головний файл -->
   <script src="js/cars-data.js" defer></script>
   <script src="js/cars.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
-<!-- Шапка -->
+<!-- шапка -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="logo">
@@ -34,7 +32,6 @@
   </header>
 <!-- main -->
   <main>
-    <!-- головний блок (hero) -->
     <section class="hero">
       <div class="container">
         <h2>Продаж вживаних легкових авто на комісії</h2>
@@ -46,8 +43,7 @@
         </div>
       </div>
     </section>
-
-    <section id="about" class="section">
+    <section class="section">
       <h2>Про комісійний майданчик</h2>
       <div class="white-box reveal reveal-down-to-up">
         <p>Na Komis приймає легкові автомобілі на комісію та продає їх покупцям. Власник залишає авто на майданчику, а пошук покупця, покази та оформлення угоди бере на себе майданчик. </p>
@@ -55,7 +51,7 @@
       </div>
     </section>
     <!-- сетка 4 блока -->
-    <section id="advantages" class="section">
+    <section class="section">
       <h2>Чому варто продавати авто через комісію</h2>
       <ul class="features">
         <li class="feature reveal reveal-down-to-up">
@@ -76,14 +72,13 @@
         </li>
       </ul>
     </section>
-    <!-- кажде авто - окремий <article> -->
-    <section id="cars" class="section">
+    <section class="section">
       <h2>Останні надходження</h2>
-      <!-- 3 найновіші авто, картки створює js/cars.js з даних у js/cars-data.js -->
+      <!--нові тачки -->
       <div class="cars-grid" id="latestCars"></div>      <p class="note">Результати діагностики продавець надає під час огляду.</p>
     </section>
-    <!-- умови комісії таблиця через <figure> -->
-    <section id="conditions" class="section">
+    <!--таблиця -->
+    <section class="section">
       <h2>Умови комісії</h2>
       <figure class="table-box reveal reveal-down-to-up">
         <table>
@@ -106,7 +101,7 @@
         </table>
       </figure>
     </section>
-    <section id="steps" class="section">
+    <section class="section">
       <h2>Як здати автомобіль на комісію</h2>
       <ol class="steps reveal reveal-down-to-up">
         <li>Зателефонуйте або напишіть на пошту, щоб домовитися про огляд.</li>
@@ -125,8 +120,8 @@
       <p class="seller-phone">Телефон: <a href="tel:+48883955890">+48883955890</a></p>
     </aside>
   </main>
-    <!--  футер -->
-  <footer id="contacts" class="site-footer">
+    <!-- футер -->
+  <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <h2>Контакти</h2>
@@ -143,7 +138,6 @@
       </div>
     </div>
   </footer>
-  <!-- модальне вікно, форма завантажується з modal-form.html -->
   <div id="modal" class="modal">
     <div class="modal-content" role="dialog" aria-modal="true" aria-label="Запит на послугу">
       <button id="closeModal" class="modal-close" type="button">Закрити</button>

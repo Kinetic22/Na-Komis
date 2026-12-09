@@ -1,96 +1,78 @@
-// filter.js - фільтр і пошук авто на сторінці "Автомобілі"
-const filterSearch = document.getElementById("filterSearch");
-const filterType = document.getElementById("filterType");
-const filterFuel = document.getElementById("filterFuel");
-const filterGearbox = document.getElementById("filterGearbox");
-const filterPriceFrom = document.getElementById("filterPriceFrom");
-const filterPrice = document.getElementById("filterPrice");
-const filterYearFrom = document.getElementById("filterYearFrom");
-const filterYearTo = document.getElementById("filterYearTo");
-const filterMileage = document.getElementById("filterMileage");
-const filterReset = document.getElementById("filterReset");
-const filterEmpty = document.getElementById("filterEmpty");
-const carCards = document.querySelectorAll(".car-card");
-
-// всі поля фільтра, щоб не писати обробник для кожного окремо
-const filterFields = document.querySelectorAll(".filter input, .filter select");
-
-function filterCars() {
-  const search = filterSearch.value.trim().toLowerCase();
-  const type = filterType.value;
-  const fuel = filterFuel.value;
-  const gearbox = filterGearbox.value;
-  const priceFrom = Number(filterPriceFrom.value);
-  const priceTo = Number(filterPrice.value);
-  const yearFrom = Number(filterYearFrom.value);
-  const yearTo = Number(filterYearTo.value);
-  const maxMileage = Number(filterMileage.value);
-  let shown = 0;
-
-  carCards.forEach(card => {
+const search = document.getElementById("filterSearch");
+const type = document.getElementById("filterType");
+const fuel = document.getElementById("filterFuel");
+const gearbox = document.getElementById("filterGearbox");
+const price1 = document.getElementById("filterPriceFrom");
+const price2 = document.getElementById("filterPrice");
+const year1 = document.getElementById("filterYearFrom");
+const year2 = document.getElementById("filterYearTo");
+const km = document.getElementById("filterMileage");
+const reset = document.getElementById("filterReset");
+const empty = document.getElementById("filterEmpty");
+const cards = document.querySelectorAll(".car-card");
+const fields = document.querySelectorAll(".filter input, .filter select");
+function filter() {
+  const text = search.value.trim().toLowerCase();
+  let count = 0;
+  cards.forEach(card => {
     const name = card.querySelector("h3").textContent.toLowerCase();
     const price = Number(card.dataset.price);
     const year = Number(card.dataset.year);
     const mileage = Number(card.dataset.mileage);
     let show = true;
-
-    // пошук за назвою (марка теж є в назві)
-    if (search !== "" && !name.includes(search)) {
+    //пошук
+    if (text !== "" && !name.includes(text)) {
       show = false;
     }
-    if (type !== "all" && card.dataset.type !== type) {
+    if (type.value !== "all" && card.dataset.type !== type.value) {
       show = false;
     }
-    if (fuel !== "all" && card.dataset.fuel !== fuel) {
+    if (fuel.value !== "all" && card.dataset.fuel !== fuel.value) {
       show = false;
     }
-    if (gearbox !== "all" && card.dataset.gearbox !== gearbox) {
+    if (gearbox.value !== "all" && card.dataset.gearbox !== gearbox.value) {
       show = false;
     }
-    // порожнє поле = 0, тоді ця умова не перевіряється
-    if (priceFrom > 0 && price < priceFrom) {
+    //0 нічого не шука
+    if (Number(price1.value) > 0 && price < Number(price1.value)) {
       show = false;
     }
-    if (priceTo > 0 && price > priceTo) {
+    if (Number(price2.value) > 0 && price > Number(price2.value)) {
       show = false;
     }
-    if (yearFrom > 0 && year < yearFrom) {
+    if (Number(year1.value) > 0 && year < Number(year1.value)) {
       show = false;
     }
-    if (yearTo > 0 && year > yearTo) {
+    if (Number(year2.value) > 0 && year > Number(year2.value)) {
       show = false;
     }
-    if (maxMileage > 0 && mileage > maxMileage) {
+    if (Number(km.value) > 0 && mileage > Number(km.value)) {
       show = false;
     }
-
     if (show) {
       card.classList.remove("hidden");
-      shown++;
+      count++;
     } else {
       card.classList.add("hidden");
     }
   });
-
-  // якщо нічого не підходить - показуємо напис
-  if (shown === 0) {
-    filterEmpty.classList.remove("hidden");
+  //нічо не підходить
+  if (count === 0) {
+    empty.classList.remove("hidden");
   } else {
-    filterEmpty.classList.add("hidden");
+    empty.classList.add("hidden");
   }
 }
-
-filterFields.forEach(field => {
-  field.addEventListener("input", filterCars);
+fields.forEach(field => {
+  field.addEventListener("input", filter);
 });
-
-filterReset.addEventListener("click", () => {
-  filterFields.forEach(field => {
+reset.addEventListener("click", () => {
+  fields.forEach(field => {
     if (field.tagName === "SELECT") {
       field.value = "all";
     } else {
       field.value = "";
     }
   });
-  filterCars();
+  filter();
 });

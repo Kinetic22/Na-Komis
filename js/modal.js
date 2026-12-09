@@ -1,12 +1,8 @@
-// modal.js - логіка форми "Запит на послугу"
 console.log("JavaScript підключено успішно");
-
 function initializeModalForm(form) {
   if (!form) return;
-
-  // отримання елементів форми
   const firstName = document.getElementById("firstName");
-  const lastName = document.getElementById("lastName");
+  const surname = document.getElementById("lastName");
   const email = document.getElementById("email");
   const phone = document.getElementById("phone");
   const service = document.getElementById("service");
@@ -15,42 +11,34 @@ function initializeModalForm(form) {
   const clearButton = form.querySelector(".clear-button");
   const inputFields = form.querySelectorAll(".form-group input, .form-group select, .form-group textarea");
   const buttons = [submitButton, clearButton];
-
-  // прибрати червону рамку з усіх полів
-  function clearErrors() {
+  function clearerrors() {
     inputFields.forEach(field => {
       field.classList.remove("field-error");
     });
   }
-
-  // перевірка всіх полів, повертає список помилок
+  //перевірка
   function validateForm() {
     const errors = [];
-    clearErrors();
-
+    clearerrors();
     if (firstName.value.trim() === "") {
       errors.push("Введіть ім'я");
       firstName.classList.add("field-error");
     }
-    if (lastName.value.trim() === "") {
+    if (surname.value.trim() === "") {
       errors.push("Введіть прізвище");
-      lastName.classList.add("field-error");
+      surname.classList.add("field-error");
     }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
-    if (!emailPattern.test(email.value.trim())) {
+    const reg = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+    if (!reg.test(email.value.trim())) {
       errors.push("Введіть коректну пошту, наприклад name@gmail.com");
       email.classList.add("field-error");
     }
-
-    // + код країни і номер, пробіли можна (+48 - 11 цифр, +380 - 12 цифр)
-    const phoneValue = phone.value.replace(/\s/g, "");
-    const phonePattern = /^\+\d{11,12}$/;
-    if (!phonePattern.test(phoneValue)) {
+    const num = phone.value.replace(/\s/g, "");
+    const reg2 = /^\+\d{11,12}$/;
+    if (!reg2.test(num)) {
       errors.push("Введіть телефон у форматі +48 123 456 789");
       phone.classList.add("field-error");
     }
-
     if (service.value === "") {
       errors.push("Оберіть послугу");
       service.classList.add("field-error");
@@ -59,22 +47,16 @@ function initializeModalForm(form) {
       errors.push("Напишіть зміст запиту");
       message.classList.add("field-error");
     }
-
     return errors;
   }
-
-  // очищення форми
   clearButton.addEventListener("click", () => {
     console.log("Виконується очищення форми");
     form.reset();
-    clearErrors();
+    clearerrors();
   });
-
-  // надсилання форми
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const errors = validateForm();
-
     if (errors.length === 0) {
       alert("Дякуємо, " + firstName.value.trim() + "! Ваш запит прийнято. Ми зв'яжемося з вами найближчим часом.");
       form.reset();
@@ -82,8 +64,6 @@ function initializeModalForm(form) {
       alert("Виправте, будь ласка, дані у формі:\n- " + errors.join("\n- "));
     }
   });
-
-  // рамка поля при фокусі
   inputFields.forEach(field => {
     field.addEventListener("focus", () => {
       field.classList.add("field-focus");
@@ -92,8 +72,7 @@ function initializeModalForm(form) {
       field.classList.remove("field-focus");
     });
   });
-
-  // наведення на кнопки
+  //наведення на кнопки
   buttons.forEach(button => {
     button.addEventListener("mouseover", () => {
       button.classList.add("btn-hover");
@@ -103,12 +82,8 @@ function initializeModalForm(form) {
     });
   });
 }
-
-// щоб main.js міг викликати функцію
 window.initializeModalForm = initializeModalForm;
-
-// якщо форма відкрита як окрема сторінка (перевірка модуля 1)
-const pageForm = document.getElementById("requestForm");
-if (pageForm) {
-  initializeModalForm(pageForm);
+const testform = document.getElementById("requestForm");
+if (testform) {
+  initializeModalForm(testform);
 }

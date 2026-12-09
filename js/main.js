@@ -1,14 +1,10 @@
-// main.js - головна сторінка: модальне вікно, меню, анімації
-
-// ===== Модальне вікно =====
 const modal = document.getElementById("modal");
 const modalBody = document.getElementById("modalBody");
-// кнопки "Замовити консультацію" і "Записатися на перегляд"
-const openModalButtons = document.querySelectorAll(".open-modal");
-const closeModalButton = document.getElementById("closeModal");
-
-// завантаження форми з modal-form.html
-function loadForm(service) {
+//запис
+const btns = document.querySelectorAll(".open-modal");
+const closebtn = document.getElementById("closeModal");
+//форма
+function loadform(service) {
   fetch("modal-form.html")
     .then(response => {
       if (!response.ok) {
@@ -20,7 +16,6 @@ function loadForm(service) {
       modalBody.innerHTML = html;
       const form = modalBody.querySelector("#requestForm");
       window.initializeModalForm(form);
-      // якщо кнопка "Записатися на перегляд" - одразу обираємо послугу
       if (service) {
         form.querySelector("#service").value = service;
       }
@@ -30,65 +25,50 @@ function loadForm(service) {
       modalBody.innerHTML = "<p>Не вдалося завантажити форму. Зателефонуйте нам: +48883955890</p>";
     });
 }
-
-function openModal(service) {
+function openmodal(service) {
   modal.classList.add("active");
-  loadForm(service);
+  loadform(service);
 }
-
-function closeModal() {
+function closemodal() {
   modal.classList.remove("active");
 }
-
-openModalButtons.forEach(button => {
+btns.forEach(button => {
   button.addEventListener("click", () => {
-    openModal(button.dataset.service);
+    openmodal(button.dataset.service);
   });
 });
-closeModalButton.addEventListener("click", closeModal);
-
-// клік по затемненню (а не по самому вікну)
+closebtn.addEventListener("click", closemodal);
 modal.addEventListener("click", (event) => {
   if (event.target === modal) {
-    closeModal();
+    closemodal();
   }
 });
-
-// ===== Випадаюче меню =====
+//фільтри
 const dropdown = document.querySelector(".dropdown");
 const menuButton = document.getElementById("menuButton");
 const menu = document.querySelector(".dropdown-menu");
-const menuItems = document.querySelectorAll(".dropdown-menu a");
-
-// меню є не на кожній сторінці, тому спочатку перевіряємо
+function closemenu() {
+  menu.classList.remove("active");
+  menuButton.classList.remove("open");
+}
 if (menuButton) {
+  //зверта менюшку
   menuButton.addEventListener("click", () => {
     menu.classList.toggle("active");
+    menuButton.classList.toggle("open");
   });
-
-  // після вибору пункту меню закривається
-  menuItems.forEach((item, index) => {
-    item.addEventListener("click", () => {
-      console.log("Обрано пункт меню " + (index + 1) + ": " + item.textContent);
-      menu.classList.remove("active");
-    });
-  });
-
-  // клік за межами меню
   document.addEventListener("click", (event) => {
     if (!dropdown.contains(event.target)) {
-      menu.classList.remove("active");
+      closemenu();
     }
   });
 }
-
-// ===== Поява блоків при прокручуванні =====
+//анімка один раз
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("active");
-        // анімація тільки один раз
         observer.unobserve(entry.target);
       }
     });
@@ -97,7 +77,6 @@ const observer = new IntersectionObserver(
     threshold: 0.2
   }
 );
-
 const animatedElements = document.querySelectorAll(".reveal");
 animatedElements.forEach(element => {
   observer.observe(element);

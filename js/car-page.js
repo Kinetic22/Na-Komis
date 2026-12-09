@@ -1,28 +1,23 @@
-// car-page.js - сторінка одного авто (car.html?id=...)
-const carDetail = document.getElementById("carDetail");
-
-// id авто з адреси сторінки
+//одна тачка
+const box = document.getElementById("carDetail");
+// idшка
 const params = new URLSearchParams(window.location.search);
-const carId = params.get("id");
-const car = cars.find(item => item.id === carId);
-
+const id = params.get("id");
+const car = cars.find(item => item.id === id);
 if (!car) {
-  carDetail.innerHTML = '<h2>Авто не знайдено</h2><p>Можливо, його вже продали. <a href="cars.html">Переглянути всі авто</a></p>';
+  box.innerHTML = '<h2>Авто не знайдено</h2><p>Можливо, його вже продали. <a href="cars.html">Переглянути всі авто</a></p>';
 } else {
   document.title = car.name + " - Na Komis";
-
-  let description = car.description;
-  if (description === "") {
-    description = "Опис буде додано пізніше.";
+  let text = car.description;
+  if (text === "") {
+    text = "Опис буде додано пізніше.";
   }
-
-  // продане авто - напис замість кнопки запису
-  let viewingButton = '<button class="btn btn-red open-modal" type="button" data-service="viewing">Записатися на перегляд</button>';
+  // продано
+  let btn = '<button class="btn btn-red open-modal" type="button" data-service="viewing">Записатися на перегляд</button>';
   if (car.sold) {
-    viewingButton = '<p class="sold-label">Продано</p>';
+    btn = '<p class="sold-label">Продано</p>';
   }
-
-  carDetail.innerHTML = `
+  box.innerHTML = `
     <p><a href="cars.html">Назад до списку авто</a></p>
     <div class="car-detail">
       <div class="gallery">
@@ -35,67 +30,51 @@ if (!car) {
       </div>
       <div class="car-info">
         <h2>${car.name}</h2>
-        <p class="car-date">Надійшов: <time datetime="${car.date}">${formatDate(car.date)}</time></p>
-        <p class="car-price">Ціна: <strong>${formatNumber(car.price)} zł</strong></p>
-        <ul class="car-specs">
+        <p class="car-date">Надійшов: <time datetime="${car.date}">${formatdate(car.date)}</time></p>
+        <p class="car-price">Ціна: <strong>${format(car.price)} zł</strong></p>
+        <ul>
           <li>Марка: ${car.brand}</li>
           <li>Модель: ${car.model}</li>
           <li>Тип кузова: ${car.type}</li>
           <li>Рік випуску: ${car.year}</li>
-          <li>Пробіг: ${formatNumber(car.mileage)} км</li>
+          <li>Пробіг: ${format(car.mileage)} км</li>
           <li>Двигун: ${car.engine}, ${car.fuel}</li>
           <li>Коробка передач: ${car.gearbox}</li>
           <li>VIN: ${car.vin}</li>
         </ul>
-        ${viewingButton}
+        ${btn}
       </div>
     </div>
-    <div class="white-box car-description">
+    <div class="white-box">
       <h3>Опис</h3>
-      <p>${description}</p>
+      <p>${text}</p>
     </div>
   `;
-
-  // ===== Перемикання фото =====
-  const galleryPhoto = document.getElementById("galleryPhoto");
-  const prevPhoto = document.getElementById("prevPhoto");
-  const nextPhoto = document.getElementById("nextPhoto");
-  const photoCounter = document.getElementById("photoCounter");
-  let currentPhoto = 0;
-
-  function showPhoto() {
-    if (car.photos.length === 0) {
-      galleryPhoto.innerHTML = "<p>Фото буде додано пізніше</p>";
-      return;
-    }
-    galleryPhoto.innerHTML = '<img src="' + car.photos[currentPhoto] + '" alt="' + car.name + '">';
-    photoCounter.textContent = (currentPhoto + 1) + " / " + car.photos.length;
+  //переключеніє
+  const photo = document.getElementById("galleryPhoto");
+  const prev = document.getElementById("prevPhoto");
+  const next = document.getElementById("nextPhoto");
+  const counter = document.getElementById("photoCounter");
+  let index = 0;
+  function showphoto() {
+    photo.innerHTML = '<img src="' + car.photos[index] + '" alt="' + car.name + '">';
+    counter.textContent = (index + 1) + " / " + car.photos.length;
   }
-
-  prevPhoto.addEventListener("click", () => {
-    currentPhoto--;
-    // з першого фото переходимо на останнє
-    if (currentPhoto < 0) {
-      currentPhoto = car.photos.length - 1;
+  prev.addEventListener("click", () => {
+    index--;
+    // ласт фотка
+    if (index < 0) {
+      index = car.photos.length - 1;
     }
-    showPhoto();
+    showphoto();
   });
-
-  nextPhoto.addEventListener("click", () => {
-    currentPhoto++;
-    // з останнього фото переходимо на перше
-    if (currentPhoto >= car.photos.length) {
-      currentPhoto = 0;
+  next.addEventListener("click", () => {
+    index++;
+    // з ласт на 1
+    if (index >= car.photos.length) {
+      index = 0;
     }
-    showPhoto();
+    showphoto();
   });
-
-  // якщо фото одне або немає - кнопки не потрібні
-  if (car.photos.length < 2) {
-    prevPhoto.classList.add("hidden");
-    nextPhoto.classList.add("hidden");
-    photoCounter.classList.add("hidden");
-  }
-
-  showPhoto();
+  showphoto();
 }

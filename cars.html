@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Автомобілі - Na Komis</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- спочатку дані і картки авто, потім форма, головний файл і фільтр -->
   <script src="js/cars-data.js" defer></script>
   <script src="js/cars.js" defer></script>
   <script src="js/modal.js" defer></script>
@@ -13,7 +12,7 @@
   <script src="js/filter.js" defer></script>
 </head>
 <body>
-<!-- Шапка -->
+<!-- шапка -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="logo">
@@ -35,6 +34,9 @@
       <h2>Автомобілі</h2>
       <p class="note">Авто в наявності: <span id="carsCount">0</span>. Усі можна оглянути наживо за попереднім дзвінком.</p>
       <!-- фільтр -->
+      <div class="dropdown">
+      <button id="menuButton" class="btn btn-outline" type="button">Фільтри</button>
+      <div class="dropdown-menu">
       <div class="filter">
         <div class="filter-item filter-search">
           <label for="filterSearch">Пошук за назвою або маркою</label>
@@ -94,8 +96,9 @@
         </div>
         <button id="filterReset" class="btn btn-outline" type="button">Скинути</button>
       </div>
+      </div>
+      </div>
       <p id="filterEmpty" class="note hidden">За вибраними параметрами авто немає.</p>
-      <!-- картки створює js/cars.js з даних у js/cars-data.js -->
       <div class="cars-grid" id="carsList"></div>
       <p class="note">Результати діагностики продавець надає під час огляду.</p>
     </section>
@@ -116,7 +119,6 @@
       </div>
     </div>
   </footer>
-  <!-- модальне вікно, форма завантажується з modal-form.html -->
   <div id="modal" class="modal">
     <div class="modal-content" role="dialog" aria-modal="true" aria-label="Запит на послугу">
       <button id="closeModal" class="modal-close" type="button">Закрити</button>

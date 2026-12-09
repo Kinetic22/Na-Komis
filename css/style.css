@@ -46,7 +46,6 @@ strong {
   background-color: #FFFFFF;
   border-bottom: 1px solid #E1E4E8;
 }
-/* три колонки: логотип | меню по центру | порожньо */
 .header-inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -55,17 +54,12 @@ strong {
   padding: 14px 0;
 }
 .logo h1 {
-  font-size: 26px;
   margin: 0;
 }
 .logo-img {
   display: block;
   height: 64px;
   width: auto;
-}
-.logo h1 a {
-  color: #1B1F24;
-  text-decoration: none;
 }
 .main-nav > ul {
   display: flex;
@@ -82,7 +76,6 @@ strong {
   color: #3A424C;
   text-decoration: none;
 }
-/* поточна вкладка - лінія під пунктом з'являється при відкритті сторінки */
 .main-nav .current {
   position: relative;
   color: #1B1F24;
@@ -200,14 +193,10 @@ strong {
   overflow: hidden;
 }
 .car-photo {
-  height: 170px;
-  margin: -14px -16px 14px;
-  background-color: #DFE2E6;
-}
-/* фото в картці - така ж висота, як у сірого блоку */
-img.car-photo {
   display: block;
   width: calc(100% + 32px);
+  height: 170px;
+  margin: -14px -16px 14px;
   object-fit: cover;
 }
 .car-card h3 {
@@ -217,7 +206,7 @@ img.car-photo {
   color: #1B1F24;
   text-decoration: none;
 }
-/* продане авто */
+/* продана тачка */
 .car-card.car-sold.active {
   opacity: 0.7;
 }
@@ -236,7 +225,7 @@ img.car-photo {
   flex-wrap: wrap;
   gap: 8px;
 }
-/* сторінка одного авто */
+/*одна тачка */
 .car-detail {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -244,16 +233,11 @@ img.car-photo {
   margin-bottom: 24px;
 }
 .gallery-photo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 420px;
   background-color: #DFE2E6;
   border-radius: 4px;
   overflow: hidden;
-  color: #5F6873;
 }
-/* contain - щоб вертикальні фото не обрізались */
 .gallery-photo img {
   display: block;
   width: 100%;
@@ -400,12 +384,11 @@ th {
   font-size: 13px;
   opacity: 0.6;
 }
-/* кнопки-теги button */
+/* теги */
 button.btn {
   font-family: inherit;
   cursor: pointer;
 }
-/* наведення на кнопки (:hover для сторінки, btn-hover додає modal.js у формі) */
 .btn-red:hover,
 .btn-red.btn-hover {
   background-color: #A00D25;
@@ -415,7 +398,7 @@ button.btn {
   background-color: #F2F3F5;
   border-color: #5F6873;
 }
-/* форма запиту */
+/* форма */
 .request-form {
   max-width: 520px;
 }
@@ -444,7 +427,7 @@ button.btn {
 .form-group textarea {
   resize: vertical;
 }
-/* фокус і помилка (класи додає modal.js) */
+/* помилка */
 .form-group .field-focus {
   outline: none;
   border-color: #1B1F24;
@@ -458,7 +441,6 @@ button.btn {
   gap: 12px;
   margin-top: 18px;
 }
-/* модальне вікно */
 .modal {
   position: fixed;
   top: 0;
@@ -515,54 +497,41 @@ button.btn {
 .modal-close:hover {
   background-color: #F2F3F5;
 }
-/* випадаюче меню */
+/*фільтри */
 .dropdown {
-  position: relative;
+  margin-bottom: 22px;
 }
-.dropdown-button {
-  padding: 0;
-  border: none;
-  background: none;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  color: #3A424C;
-  cursor: pointer;
+.dropdown .btn.open {
+  background-color: #1B1F24;
+  border-color: #1B1F24;
+  color: #FFFFFF;
 }
 .dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: -14px;
-  z-index: 50;
-  min-width: 230px;
-  margin: 8px 0 0;
-  padding: 6px 0;
-  list-style: none;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
-  border-radius: 4px;
-  box-shadow: 0 4px 10px 0 #D5D9DE;
+  max-height: 0;
+  overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  transform: translateY(-10px);
+  transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
 }
 .dropdown-menu.active {
+  max-height: 1200px;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
-.dropdown-menu a {
-  display: block;
-  padding: 8px 14px;
-  font-weight: 400;
-  transition: background-color 0.2s ease, color 0.2s ease;
+.dropdown-menu .filter {
+  margin: 10px 0 0;
 }
-.dropdown-menu a:hover {
-  background-color: #F2F3F5;
-  color: #C8102E;
+.filter-item select,
+.filter-item input {
+  transition: border-color 0.2s ease;
 }
-/* поява блоків при прокручуванні */
+.filter-item select:hover,
+.filter-item input:hover {
+  border-color: #5F6873;
+}
+/* прокрут */
 .reveal {
   opacity: 0;
   transition: opacity 0.7s ease, transform 0.7s ease;
@@ -608,7 +577,7 @@ button.btn {
   font-size: 15px;
   background-color: #FFFFFF;
 }
-/* пошук окремим рядком зверху */
+/*пошук */
 .filter-search {
   width: 100%;
 }
@@ -619,14 +588,14 @@ button.btn {
 .hidden {
   display: none;
 }
-/* картки трохи піднімаються при наведенні */
+/* вверх коли навівся */
 .car-card.active:hover,
 .feature.active:hover {
   transform: translateY(-4px);
   box-shadow: 0 6px 14px 0 #D5D9DE;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-/* поява головного блоку при завантаженні сторінки (@keyframes) */
+/* мейн блок */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -640,10 +609,9 @@ button.btn {
 .hero .container {
   animation: fadeIn 0.8s ease;
 }
-/* адаптивність */
 /* до 900px */
 @media screen and (max-width: 900px) {
-  /* логотип зверху, меню під ним */
+  /* лого */
   .header-inner {
     grid-template-columns: 1fr;
     justify-items: center;
