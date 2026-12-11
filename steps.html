@@ -15,11 +15,12 @@
       <div class="logo">
         <h1><a href="index.html"><img class="logo-img" src="img/logo.jpg" alt="Na Komis"></a></h1>
       </div>
+      <button class="menu-toggle" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
       <nav class="main-nav" aria-label="Основна навігація">
         <ul>
           <li><a href="index.html">Про нас</a></li>
           <li><a href="cars.html">Автомобілі</a></li>
-          <li><a href="conditions.html">Умови комісії</a></li>
+          <li><a href="news.html">Новини</a></li>
           <li><a class="current" href="steps.html">Як здати авто</a></li>
           <li><a href="contacts.html">Контакти</a></li>
         </ul>
@@ -40,8 +41,8 @@
     <section class="section">
       <h2>Документи для договору</h2>
       <div class="white-box reveal reveal-down-to-up">
-        <ul>
-          <li>Паспорт або карта побуту власника</li>
+        <ul class="docs-list">
+          <li>Паспорт або карта побиту власника</li>
           <li>Свідоцтво про реєстрацію (dowód rejestracyjny)</li>
           <li>Чинний поліс OC</li>
           <li>Довіреність, якщо авто здає не власник</li>
@@ -55,20 +56,19 @@
       <div>
         <h2>Контакти</h2>
         <address>
-          <p>Місто: Гданськ</p>
           <p>Телефон: <a href="tel:+48883955890">+48883955890</a></p>
           <p>Пошта: <a href="mailto:nakomis@gmail.com">nakomis@gmail.com</a></p>
         </address>
       </div>
       <div>
+        <p>Місто: Гданськ</p>
         <p>Графік роботи: пн-пт 9:00-18:00, сб 10:00-15:00, нд - вихідний.</p>
-        <p class="copyright">&copy; 2026 Na Komis. Усі права захищені.</p>
       </div>
     </div>
   </footer>
   <div id="modal" class="modal">
-    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Запит на послугу">
-      <button id="closeModal" class="modal-close" type="button">Закрити</button>
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" type="button" aria-label="Закрити">&times;</button>
       <div id="modalBody"></div>
     </div>
   </div>
