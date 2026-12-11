@@ -1,14 +1,14 @@
-const search = document.getElementById("filterSearch");
-const type = document.getElementById("filterType");
-const fuel = document.getElementById("filterFuel");
-const gearbox = document.getElementById("filterGearbox");
-const price1 = document.getElementById("filterPriceFrom");
-const price2 = document.getElementById("filterPrice");
-const year1 = document.getElementById("filterYearFrom");
-const year2 = document.getElementById("filterYearTo");
-const km = document.getElementById("filterMileage");
-const reset = document.getElementById("filterReset");
-const empty = document.getElementById("filterEmpty");
+const search = document.getElementById("search");
+const type = document.getElementById("type");
+const fuel = document.getElementById("fuel");
+const gearbox = document.getElementById("gearbox");
+const price1 = document.getElementById("price1");
+const price2 = document.getElementById("price2");
+const year1 = document.getElementById("year1");
+const year2 = document.getElementById("year2");
+const km = document.getElementById("km");
+const reset = document.getElementById("reset");
+const empty = document.getElementById("empty");
 const cards = document.querySelectorAll(".car-card");
 const fields = document.querySelectorAll(".filter input, .filter select");
 function filter() {
