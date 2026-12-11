@@ -10,13 +10,6 @@ body {
   color: #1B1F24;
   background-color: #F2F3F5;
 }
-/* контейнер */
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-/*заголовки */
 h1, h2, h3 {
   margin-top: 0;
   line-height: 1.25;
@@ -38,11 +31,38 @@ p {
 a {
   color: #C8102E;
 }
-strong {
-  font-weight: 700;
+.container,
+.section,
+.seller {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+/*рамка */
+.white-box,
+.feature,
+.steps li,
+.car-card,
+.car-info,
+.filter,
+.seller {
+  background-color: #FFFFFF;
+  border: 1px solid #E1E4E8;
+  border-radius: 4px;
+}
+.hidden {
+  display: none;
+}
+.features,
+.docs-list,
+.main-nav > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 /*шапка */
-.site-header {
+.site-header,
+.hero {
   background-color: #FFFFFF;
   border-bottom: 1px solid #E1E4E8;
 }
@@ -63,12 +83,8 @@ strong {
 }
 .main-nav > ul {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 .main-nav a {
   font-size: 15px;
@@ -76,6 +92,7 @@ strong {
   color: #3A424C;
   text-decoration: none;
 }
+/*ред ланй*/
 .main-nav .current {
   position: relative;
   color: #1B1F24;
@@ -98,27 +115,53 @@ strong {
     width: 100%;
   }
 }
-/* мейн блок */
-.hero {
-  padding: 48px 0;
-  background-color: #FFFFFF;
-  border-bottom: 1px solid #E1E4E8;
+/*меню тф*/
+.menu-toggle {
+  display: none;
 }
-.hero h2 {
-  max-width: 650px;
-  font-size: 34px;
-  margin-bottom: 12px;
+@media screen and (max-width: 991px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+    gap: 0 20px;
+  }
+  .menu-toggle {
+    display: block;
+    width: 48px;
+    height: 40px;
+    padding: 9px 11px;
+    background-color: #FFFFFF;
+    border: 1px solid #C9CED6;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    background-color: #1B1F24;
+  }
+  .menu-toggle span + span {
+    margin-top: 7px;
+  }
+  .main-nav {
+    grid-column: 1 / -1;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  /*опен меню*/
+  .main-nav.open {
+    max-height: 400px;
+  }
+  .main-nav > ul {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 10px;
+  }
+  .main-nav li {
+    padding: 8px 0;
+  }
 }
-.hero-text {
-  max-width: 560px;
-  color: #5F6873;
-}
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 20px;
-}
+/*кнопки*/
 .btn {
   display: inline-block;
   padding: 11px 20px;
@@ -129,6 +172,10 @@ strong {
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
 .btn-red {
   background-color: #C8102E;
   color: #FFFFFF;
@@ -138,18 +185,53 @@ strong {
   border-color: #C9CED6;
   color: #1B1F24;
 }
-/*секції і блоки*/
+/* наведення*/
+.btn-red:hover,
+.btn-red.btn-hover {
+  background-color: #A00D25;
+}
+.btn-outline:hover,
+.btn-outline.btn-hover {
+  background-color: #F2F3F5;
+  border-color: #5F6873;
+}
+/* меін сторінка */
+.hero {
+  padding: 48px 0;
+}
+.hero h2 {
+  max-width: 650px;
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+.hero-text {
+  max-width: 560px;
+}
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+/* меін блок*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero .container {
+  animation: fadeIn 0.8s ease;
+}
 .section {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
   padding: 44px 0 10px;
 }
 .white-box {
   padding: 22px 26px;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
-  border-radius: 4px;
 }
 .white-box p:last-child {
   margin-bottom: 0;
@@ -157,47 +239,64 @@ strong {
 .note {
   margin-top: 16px;
   font-size: 15px;
-  color: #5F6873;
 }
-/*Grid */
+/*4 блока */
 .features {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 .feature {
   padding: 20px 22px 18px;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
-  border-radius: 4px;
 }
 .feature p {
   margin: 0;
   font-size: 15px;
-  color: #5F6873;
 }
+/* продавець */
+.seller {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 40px auto 56px;
+  padding: 22px 26px;
+}
+.seller h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.seller p {
+  margin: 0;
+}
+.seller-phone {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.phone {
+  color: #1B1F24;
+  text-decoration: none;
+}
+/*картка заг*/
 .cars-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px 22px;
 }
 .car-card {
-  padding: 14px 16px 18px;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
   border-radius: 6px;
   box-shadow: 0 2px 6px 0 #E6E8EB;
   overflow: hidden;
 }
+/* фотка */
 .car-photo {
   display: block;
-  width: calc(100% + 32px);
+  width: 100%;
   height: 170px;
-  margin: -14px -16px 14px;
   object-fit: cover;
+}
+.car-body {
+  padding: 14px 16px 18px;
 }
 .car-card h3 {
   margin-bottom: 2px;
@@ -205,6 +304,35 @@ strong {
 .car-card h3 a {
   color: #1B1F24;
   text-decoration: none;
+}
+.car-date {
+  font-size: 13px;
+}
+.car-card ul,
+.car-info ul {
+  padding: 10px 0 0;
+  list-style: none;
+  border-top: 1px solid #E1E4E8;
+}
+.car-card ul {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.car-info ul {
+  margin: 0 0 16px;
+  font-size: 15px;
+}
+.car-price {
+  font-size: 17px;
+}
+.car-price strong {
+  font-size: 21px;
+  color: #C8102E;
+}
+.car-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 /* продана тачка */
 .car-card.car-sold.active {
@@ -220,12 +348,16 @@ strong {
   font-weight: 700;
   color: #FFFFFF;
 }
-.car-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+/* анімка картки*/
+.car-card.active:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px 0 #D5D9DE;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-/*одна тачка */
+/* картка тачки*/
+.back-link {
+  text-decoration: none;
+}
 .car-detail {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -238,6 +370,7 @@ strong {
   border-radius: 4px;
   overflow: hidden;
 }
+/*фото не обрізались */
 .gallery-photo img {
   display: block;
   width: 100%;
@@ -253,41 +386,12 @@ strong {
 }
 .car-info {
   padding: 22px 24px;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
-  border-radius: 4px;
 }
 .car-info h2 {
   font-size: 24px;
   margin-bottom: 4px;
 }
-.car-info ul {
-  margin: 0 0 16px;
-  padding: 10px 0 0 18px;
-  border-top: 1px solid #E1E4E8;
-  font-size: 15px;
-  color: #3A424C;
-}
-.car-date {
-  font-size: 13px;
-  color: #5F6873;
-}
-/*характеристики тачки */
-.car-card ul {
-  margin: 0 0 12px;
-  padding: 10px 0 0 18px;
-  border-top: 1px solid #E1E4E8;
-  font-size: 14px;
-  color: #3A424C;
-}
-.car-price {
-  font-size: 17px;
-}
-.car-price strong {
-  font-size: 21px;
-  color: #C8102E;
-}
-/*табличка */
+/*табл умови*/
 .table-box {
   margin: 0;
   overflow-x: auto;
@@ -309,7 +413,7 @@ th {
   background-color: #F8F9FA;
   font-weight: 600;
 }
-/* здав авто */
+/*здать тачку */
 .steps {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -320,40 +424,16 @@ th {
 }
 .steps li {
   padding: 18px;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
-  border-radius: 4px;
   font-size: 15px;
 }
 .steps li::marker {
   font-weight: 700;
-  color: #1B1F24;
 }
-/* футер */
-.seller {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  width: 90%;
-  max-width: 1100px;
-  margin: 40px auto 56px;
-  padding: 22px 26px;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
-  border-radius: 4px;
+/* отступ доки*/
+.docs-list li + li {
+  margin-top: 6px;
 }
-.seller h2 {
-  font-size: 20px;
-  margin-bottom: 6px;
-}
-.seller p {
-  margin: 0;
-}
-.seller-phone {
-  font-weight: 700;
-  white-space: nowrap;
-}
+/*футер*/
 .site-footer {
   padding: 40px 0 26px;
   background-color: #1B1F24;
@@ -380,25 +460,7 @@ th {
 .site-footer a {
   color: #FFFFFF;
 }
-.copyright {
-  font-size: 13px;
-  opacity: 0.6;
-}
-/* теги */
-button.btn {
-  font-family: inherit;
-  cursor: pointer;
-}
-.btn-red:hover,
-.btn-red.btn-hover {
-  background-color: #A00D25;
-}
-.btn-outline:hover,
-.btn-outline.btn-hover {
-  background-color: #F2F3F5;
-  border-color: #5F6873;
-}
-/* форма */
+/* запит */
 .request-form {
   max-width: 520px;
 }
@@ -424,10 +486,7 @@ button.btn {
   background-color: #FFFFFF;
   transition: border-color 0.2s ease;
 }
-.form-group textarea {
-  resize: vertical;
-}
-/* помилка */
+/*помилка */
 .form-group .field-focus {
   outline: none;
   border-color: #1B1F24;
@@ -478,26 +537,24 @@ button.btn {
   opacity: 1;
   transform: translateY(0);
 }
-.modal-content h2 {
-  padding-right: 80px;
-}
+/* закрити */
 .modal-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 5px 10px;
-  border: 1px solid #C9CED6;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
   border-radius: 4px;
   background-color: #FFFFFF;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 28px;
+  line-height: 1;
   color: #3A424C;
   cursor: pointer;
 }
-.modal-close:hover {
-  background-color: #F2F3F5;
-}
-/*фільтри */
+/*фільтр */
 .dropdown {
   margin-bottom: 22px;
 }
@@ -506,6 +563,7 @@ button.btn {
   border-color: #1B1F24;
   color: #FFFFFF;
 }
+/*менюшка */
 .dropdown-menu {
   max-height: 0;
   overflow: hidden;
@@ -520,18 +578,44 @@ button.btn {
   visibility: visible;
   transform: translateY(0);
 }
-.dropdown-menu .filter {
-  margin: 10px 0 0;
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+  margin-top: 10px;
+  padding: 16px 18px;
+}
+.filter-item label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
 }
 .filter-item select,
 .filter-item input {
+  width: 180px;
+  padding: 9px 10px;
+  border: 1px solid #C9CED6;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  background-color: #FFFFFF;
   transition: border-color 0.2s ease;
 }
 .filter-item select:hover,
 .filter-item input:hover {
   border-color: #5F6873;
 }
-/* прокрут */
+/*пошук */
+.filter-search {
+  width: 100%;
+}
+.filter-search input {
+  width: 100%;
+  max-width: 420px;
+}
+/* прокручут */
 .reveal {
   opacity: 0;
   transition: opacity 0.7s ease, transform 0.7s ease;
@@ -549,80 +633,12 @@ button.btn {
 .reveal.delay-3 {
   transition-delay: 0.4s;
 }
-/* фільтр авто */
-.filter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 14px 18px;
-  margin-bottom: 22px;
-  padding: 16px 18px;
-  background-color: #FFFFFF;
-  border: 1px solid #E1E4E8;
-  border-radius: 4px;
-}
-.filter-item label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.filter-item select,
-.filter-item input {
-  width: 180px;
-  padding: 9px 10px;
-  border: 1px solid #C9CED6;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 15px;
-  background-color: #FFFFFF;
-}
-/*пошук */
-.filter-search {
-  width: 100%;
-}
-.filter-search input {
-  width: 100%;
-  max-width: 420px;
-}
-.hidden {
-  display: none;
-}
-/* вверх коли навівся */
-.car-card.active:hover,
-.feature.active:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 14px 0 #D5D9DE;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-/* мейн блок */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.hero .container {
-  animation: fadeIn 0.8s ease;
-}
-/* до 900px */
+/*до 900px */
 @media screen and (max-width: 900px) {
-  /* лого */
-  .header-inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 12px;
-  }
   .hero h2 {
     font-size: 28px;
   }
-  .cars-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .cars-grid,
   .steps {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -633,7 +649,7 @@ button.btn {
     height: 300px;
   }
 }
-/* до 600px */
+/*до 600px */
 @media screen and (max-width: 600px) {
   h2 {
     font-size: 22px;
@@ -641,19 +657,11 @@ button.btn {
   .hero {
     padding: 32px 0;
   }
-  .logo-img {
-    height: 52px;
-  }
-  .filter-item,
-  .filter-item select,
-  .filter-item input {
-    width: 100%;
-  }
   .hero h2 {
     font-size: 24px;
   }
-  .main-nav > ul {
-    gap: 8px 14px;
+  .logo-img {
+    height: 52px;
   }
   .features,
   .cars-grid,
@@ -675,6 +683,11 @@ button.btn {
   }
   .footer-inner {
     flex-direction: column;
+  }
+  .filter-item,
+  .filter-item select,
+  .filter-item input {
+    width: 100%;
   }
   .modal {
     padding: 10px;
