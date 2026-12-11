@@ -18,11 +18,12 @@
       <div class="logo">
         <h1><a href="index.html"><img class="logo-img" src="img/logo.jpg" alt="Na Komis"></a></h1>
       </div>
+      <button class="menu-toggle" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
       <nav class="main-nav" aria-label="Основна навігація">
         <ul>
           <li><a href="index.html">Про нас</a></li>
           <li><a class="current" href="cars.html">Автомобілі</a></li>
-          <li><a href="conditions.html">Умови комісії</a></li>
+          <li><a href="news.html">Новини</a></li>
           <li><a href="steps.html">Як здати авто</a></li>
           <li><a href="contacts.html">Контакти</a></li>
         </ul>
@@ -32,19 +33,19 @@
   <main>
     <section class="section">
       <h2>Автомобілі</h2>
-      <p class="note">Авто в наявності: <span id="carsCount">0</span>. Усі можна оглянути наживо за попереднім дзвінком.</p>
+      <p class="note">Авто в наявності: <span id="count">0</span>. Усі можна оглянути наживо за попереднім дзвінком.</p>
       <!-- фільтр -->
       <div class="dropdown">
-      <button id="menuButton" class="btn btn-outline" type="button">Фільтри</button>
+      <button id="filterbtn" class="btn btn-outline" type="button">Фільтри</button>
       <div class="dropdown-menu">
       <div class="filter">
         <div class="filter-item filter-search">
-          <label for="filterSearch">Пошук за назвою або маркою</label>
-          <input type="text" id="filterSearch" placeholder="Наприклад Skoda або Passat">
+          <label for="search">Пошук за назвою або маркою</label>
+          <input type="text" id="search" placeholder="Наприклад Skoda або Passat">
         </div>
         <div class="filter-item">
-          <label for="filterType">Тип кузова</label>
-          <select id="filterType">
+          <label for="type">Тип кузова</label>
+          <select id="type">
             <option value="all">Будь-який</option>
             <option value="універсал">Універсал</option>
             <option value="седан">Седан</option>
@@ -56,8 +57,8 @@
           </select>
         </div>
         <div class="filter-item">
-          <label for="filterFuel">Тип пального</label>
-          <select id="filterFuel">
+          <label for="fuel">Тип пального</label>
+          <select id="fuel">
             <option value="all">Будь-яке</option>
             <option value="дизель">Дизель</option>
             <option value="бензин">Бензин</option>
@@ -67,40 +68,39 @@
           </select>
         </div>
         <div class="filter-item">
-          <label for="filterGearbox">Коробка передач</label>
-          <select id="filterGearbox">
+          <label for="gearbox">Коробка передач</label>
+          <select id="gearbox">
             <option value="all">Будь-яка</option>
             <option value="механіка">Механіка</option>
             <option value="автомат">Автомат</option>
           </select>
         </div>
         <div class="filter-item">
-          <label for="filterPriceFrom">Ціна від, zł</label>
-          <input type="number" id="filterPriceFrom" placeholder="Наприклад 20000" min="0" step="500">
+          <label for="price1">Ціна від, zł</label>
+          <input type="number" id="price1" placeholder="Наприклад 20000" min="0" step="500">
         </div>
         <div class="filter-item">
-          <label for="filterPrice">Ціна до, zł</label>
-          <input type="number" id="filterPrice" placeholder="Наприклад 35000" min="0" step="500">
+          <label for="price2">Ціна до, zł</label>
+          <input type="number" id="price2" placeholder="Наприклад 35000" min="0" step="500">
         </div>
         <div class="filter-item">
-          <label for="filterYearFrom">Рік випуску від</label>
-          <input type="number" id="filterYearFrom" placeholder="Наприклад 2012" min="1990" max="2026">
+          <label for="year1">Рік випуску від</label>
+          <input type="number" id="year1" placeholder="Наприклад 2012" min="1990" max="2026">
         </div>
         <div class="filter-item">
-          <label for="filterYearTo">Рік випуску до</label>
-          <input type="number" id="filterYearTo" placeholder="Наприклад 2018" min="1990" max="2026">
+          <label for="year2">Рік випуску до</label>
+          <input type="number" id="year2" placeholder="Наприклад 2018" min="1990" max="2026">
         </div>
         <div class="filter-item">
-          <label for="filterMileage">Пробіг не більше, км</label>
-          <input type="number" id="filterMileage" placeholder="Наприклад 200000" min="0" step="1000">
+          <label for="km">Пробіг не більше, км</label>
+          <input type="number" id="km" placeholder="Наприклад 200000" min="0" step="1000">
         </div>
-        <button id="filterReset" class="btn btn-outline" type="button">Скинути</button>
+        <button id="reset" class="btn btn-outline" type="button">Скинути</button>
       </div>
       </div>
       </div>
-      <p id="filterEmpty" class="note hidden">За вибраними параметрами авто немає.</p>
-      <div class="cars-grid" id="carsList"></div>
-      <p class="note">Результати діагностики продавець надає під час огляду.</p>
+      <p id="empty" class="note hidden">За вибраними параметрами авто немає.</p>
+      <div class="cars-grid" id="carslist"></div>
     </section>
   </main>
   <footer class="site-footer">
@@ -108,20 +108,19 @@
       <div>
         <h2>Контакти</h2>
         <address>
-          <p>Місто: Гданськ</p>
           <p>Телефон: <a href="tel:+48883955890">+48883955890</a></p>
           <p>Пошта: <a href="mailto:nakomis@gmail.com">nakomis@gmail.com</a></p>
         </address>
       </div>
       <div>
+        <p>Місто: Гданськ</p>
         <p>Графік роботи: пн-пт 9:00-18:00, сб 10:00-15:00, нд - вихідний.</p>
-        <p class="copyright">&copy; 2026 Na Komis. Усі права захищені.</p>
       </div>
     </div>
   </footer>
   <div id="modal" class="modal">
-    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Запит на послугу">
-      <button id="closeModal" class="modal-close" type="button">Закрити</button>
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" type="button" aria-label="Закрити">&times;</button>
       <div id="modalBody"></div>
     </div>
   </div>
