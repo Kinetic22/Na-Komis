@@ -31,20 +31,22 @@ function card(car, index) {
       data-type="${car.type}" data-fuel="${car.fuel}" data-gearbox="${car.gearbox}"
       data-price="${car.price}" data-year="${car.year}" data-mileage="${car.mileage}">
       <a href="${link}"><img class="car-photo" src="${car.photos[0]}" alt="${car.name}"></a>
-      ${label}
-      <h3><a href="${link}">${car.name}</a></h3>
-      <p class="car-date">Надійшов: <time datetime="${car.date}">${formatdate(car.date)}</time></p>
-      <ul>
-        <li>Тип кузова: ${car.type}</li>
-        <li>Рік випуску: ${car.year}</li>
-        <li>Пробіг: ${format(car.mileage)} км</li>
-        <li>Двигун: ${car.engine}, ${car.fuel}</li>
-        <li>Коробка передач: ${car.gearbox}</li>
-      </ul>
-      <p class="car-price">Ціна: <strong>${format(car.price)} zł</strong></p>
-      <div class="car-buttons">
-        <a class="btn btn-outline" href="${link}">Детальніше</a>
-        ${btn}
+      <div class="car-body">
+        ${label}
+        <h3><a href="${link}">${car.name}</a></h3>
+        <p class="car-date">Надійшов: <time datetime="${car.date}">${formatdate(car.date)}</time></p>
+        <ul>
+          <li>Тип кузова: ${car.type}</li>
+          <li>Рік випуску: ${car.year}</li>
+          <li>Пробіг: ${format(car.mileage)} км</li>
+          <li>Двигун: ${car.engine}, ${car.fuel}</li>
+          <li>Коробка передач: ${car.gearbox}</li>
+        </ul>
+        <p class="car-price">Ціна: <strong>${format(car.price)} zł</strong></p>
+        <div class="car-buttons">
+          <a class="btn btn-outline" href="${link}">Детальніше</a>
+          ${btn}
+        </div>
       </div>
     </article>
   `;
@@ -53,9 +55,13 @@ function card(car, index) {
 const notsold = cars.filter(car => !car.sold);
 const sold = cars.filter(car => car.sold);
 //мейн пейд за датою додавання
-const latest = document.getElementById("latestCars");
+const latest = document.getElementById("latest");
 if (latest) {
-  const sorted = notsold.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = notsold.sort((a, b) => {
+    if (a.date < b.date) return 1;
+    if (a.date > b.date) return -1;
+    return 0;
+  });
   let html = "";
   sorted.slice(0, 3).forEach((car, index) => {
     html += card(car, index);
@@ -63,12 +69,15 @@ if (latest) {
   latest.innerHTML = html;
 }
 //продано в кінці
-const list = document.getElementById("carsList");
+const list = document.getElementById("carslist");
 if (list) {
   let html = "";
   notsold.concat(sold).forEach((car, index) => {
     html += card(car, index);
   });
   list.innerHTML = html;
-  document.getElementById("carsCount").textContent = notsold.length;
+}
+const total = document.getElementById("count");
+if (total) {
+  total.textContent = notsold.length;
 }
