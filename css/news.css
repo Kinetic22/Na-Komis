@@ -1,0 +1,108 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1B1F24;
+  background-color: #F2F3F5;
+}
+.news-logo {
+  height: 64px;
+  width: auto;
+}
+/* ширина*/
+.container {
+  width: 90%;
+  max-width: 1100px;
+  padding-left: 0;
+  padding-right: 0;
+}
+/* розмір шрифта*/
+h1 {
+  font-size: 34px;
+  font-weight: 700;
+}
+.lead {
+  font-size: 16px;
+  font-weight: 400;
+  color: #1B1F24;
+}
+.h3 {
+  font-size: 26px;
+  font-weight: 700;
+}
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+.card-text {
+  font-size: 15px;
+  color: #1B1F24;
+}
+/* списки доків*/
+.list-unstyled li {
+  margin-bottom: 6px;
+}
+@media screen and (max-width: 600px) {
+  .news-logo {
+    height: 52px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .h3 {
+    font-size: 22px;
+  }
+}
+/* картки*/
+.news-card {
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.news-card .card-img-top {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+/* наведення*/
+.news-card.hovered {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px 0 #D5D9DE;
+}
+/* вибрана картка */
+.news-card.selected {
+  border-color: #C8102E;
+  box-shadow: 0 0 0 2px #C8102E;
+}
+.status-message {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  padding: 12px 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #1B1F24;
+  color: #1B1F24;
+  font-size: 15px;
+}
+/* футер*/
+.site-footer {
+  margin-top: 40px;
+  padding: 40px 0 26px;
+  background-color: #1B1F24;
+  color: #C3C8CF;
+  font-size: 15px;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.site-footer h2 {
+  font-size: 18px;
+  color: #FFFFFF;
+}
+.site-footer address p {
+  margin-bottom: 6px;
+}
+.site-footer a {
+  color: #FFFFFF;
+}
