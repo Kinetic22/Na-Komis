@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новини - Na Komis</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap-custom.css">
+  <link rel="stylesheet" href="css/news.css">
+</head>
+<body>
+<!-- шапка Bootstrap-->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-white">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img class="news-logo" src="img/logo.jpg" alt="Na Komis"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Про нас</a></li>
+            <li class="nav-item"><a class="nav-link" href="cars.html">Автомобілі</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="news.html">Новини</a></li>
+            <li class="nav-item"><a class="nav-link" href="steps.html">Як здати авто</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacts.html">Контакти</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="container py-5">
+    <div class="row">
+      <div class="col-12">
+        <h1 id="pageTitle">Новини майданчика</h1>
+        <p class="lead">Що нового на майданчику Na Komis, умови комісії та як записатися на перегляд.</p>
+        <p id="newscount"></p>
+      </div>
+    </div>
+    <!-- картки новин -->
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100 news-card">
+          <img src="img/news/news-1.jpg" class="card-img-top" alt="Білий BMW 750Li на майданчику">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">Нові авто на майданчику</h2>
+            <p class="card-text">Авто в наявності: <span id="count">0</span>. Усі можна оглянути наживо за попереднім дзвінком.</p>
+            <a class="btn btn-primary mt-auto read-more" href="cars.html">Переглянути</a>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100 news-card">
+          <img src="img/news/news-2.jpg" class="card-img-top" alt="Сріблястий Mercedes S-Class на майданчику">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">Огляд авто за дзвінком</h2>
+            <p class="card-text">Огляд авто на майданчику за попереднім дзвінком. Щоб записатися на перегляд авто, зателефонуйте або напишіть на пошту і вкажіть, яка машина вас цікавить.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card h-100 news-card">
+          <img src="img/news/news-3.jpg" class="card-img-top" alt="Салон і панель приладів BMW 528i">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">Результати діагностики</h2>
+            <p class="card-text">Результати діагностики продавець надає під час огляду.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <!--умови комісії -->
+    <section class="mt-5">
+      <h2 class="h3">Умови комісії</h2>
+      <table class="table table-bordered bg-white">
+        <tr>
+          <th scope="row">Комісія майданчика</th>
+          <td>5-10% від ціни продажу, але не менше 1 500 zł</td>
+        </tr>
+        <tr>
+          <th scope="row">Строк договору</th>
+          <td>60 днів</td>
+        </tr>
+        <tr>
+          <th scope="row">Зберігання на майданчику</th>
+          <td>Безкоштовно</td>
+        </tr>
+        <tr>
+          <th scope="row">Мийка та фото для оголошення</th>
+          <td>Входять у комісію</td>
+        </tr>
+      </table>
+    </section>
+    <section class="mt-5">
+      <h2 class="h3">Варіанти продажу</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5 card-title">Швидкий продаж</h3>
+              <p class="card-text">Майданчик забирає авто одразу, без очікування і без огляду на СТО. Це швидко, але ціна буде набагато нижча, ніж при звичайному продажі.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5 card-title">Звичайний продаж</h3>
+              <p class="card-text">Власник називає приблизну ціну, яку хоче отримати, а майданчик додає до неї свою комісію і виставляє авто на продаж. Договір укладається на 60 днів.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- доки -->
+    <section class="mt-5">
+      <h2 class="h3">Документи для договору</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5 card-title">Щоб здати авто на комісію</h3>
+              <ul class="card-text list-unstyled">
+                <li>Паспорт або карта побиту власника</li>
+                <li>Свідоцтво про реєстрацію (dowód rejestracyjny)</li>
+                <li>Чинний поліс OC</li>
+                <li>Довіреність, якщо авто здає не власник</li>
+                <li>Усі комплекти ключів</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h5 card-title">Щоб купити авто</h3>
+              <ul class="card-text list-unstyled">
+                <li>Паспорт або карта побиту покупця</li>
+                <li>Після оплати покупець отримує договір купівлі-продажу (umowa kupna-sprzedaży), свідоцтво про реєстрацію (dowód rejestracyjny) і всі комплекти ключів</li>
+                <li>Поліс OC: можна залишити поліс попереднього власника або оформити свій</li>
+                <li>Зареєструвати авто на себе потрібно протягом 30 днів після покупки</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--блок jQuery-->
+    <section class="mt-5">
+      <button id="toggleInfo" class="btn info-btn" type="button">Детальніше</button>
+      <div id="extraInfo" class="card mt-3">
+        <div class="card-body">
+          <h2 class="h5 card-title">Продавець</h2>
+          <p class="card-text">Назар Гребенчук відповідає на питання щодо автомобілів з каталогу та прийому авто на комісію.</p>
+          <p class="card-text fw-bold">Телефон: +48883955890</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!--повідомлення jQuery-->
+  <div id="statusMessage" class="status-message" role="status"></div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2>Контакти</h2>
+        <address>
+          <p>Телефон: <a href="tel:+48883955890">+48883955890</a></p>
+          <p>Пошта: <a href="mailto:nakomis@gmail.com">nakomis@gmail.com</a></p>
+        </address>
+      </div>
+      <div>
+        <p>Місто: Гданськ</p>
+        <p>Графік роботи: пн-пт 9:00-18:00, сб 10:00-15:00, нд - вихідний.</p>
+      </div>
+    </div>
+  </footer>
+  <!--тачки carsdata -->
+  <script src="js/cars-data.js"></script>
+  <script src="js/cars.js"></script>
+  <!-- на тф -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/jquery-effects.js"></script>
+</body>
+</html>
