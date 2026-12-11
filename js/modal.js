@@ -2,7 +2,7 @@ console.log("JavaScript підключено успішно");
 function initializeModalForm(form) {
   if (!form) return;
   const firstName = document.getElementById("firstName");
-  const surname = document.getElementById("lastName");
+  const surname = document.getElementById("surname");
   const email = document.getElementById("email");
   const phone = document.getElementById("phone");
   const service = document.getElementById("service");
@@ -18,36 +18,36 @@ function initializeModalForm(form) {
   }
   //перевірка
   function validateForm() {
-    const errors = [];
+    let ok = true;
     clearerrors();
     if (firstName.value.trim() === "") {
-      errors.push("Введіть ім'я");
       firstName.classList.add("field-error");
+      ok = false;
     }
     if (surname.value.trim() === "") {
-      errors.push("Введіть прізвище");
       surname.classList.add("field-error");
+      ok = false;
     }
-    const reg = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
-    if (!reg.test(email.value.trim())) {
-      errors.push("Введіть коректну пошту, наприклад name@gmail.com");
+    //пошта: має бути @ і крапка
+    const mail = email.value.trim();
+    if (!mail.includes("@") || !mail.includes(".")) {
       email.classList.add("field-error");
+      ok = false;
     }
-    const num = phone.value.replace(/\s/g, "");
-    const reg2 = /^\+\d{11,12}$/;
-    if (!reg2.test(num)) {
-      errors.push("Введіть телефон у форматі +48 123 456 789");
+    const num = phone.value.split(" ").join("");
+    if (num[0] !== "+" || isNaN(num.slice(1)) || (num.length !== 12 && num.length !== 13)) {
       phone.classList.add("field-error");
+      ok = false;
     }
     if (service.value === "") {
-      errors.push("Оберіть послугу");
       service.classList.add("field-error");
+      ok = false;
     }
     if (message.value.trim() === "") {
-      errors.push("Напишіть зміст запиту");
       message.classList.add("field-error");
+      ok = false;
     }
-    return errors;
+    return ok;
   }
   clearButton.addEventListener("click", () => {
     console.log("Виконується очищення форми");
@@ -56,12 +56,9 @@ function initializeModalForm(form) {
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const errors = validateForm();
-    if (errors.length === 0) {
-      alert("Дякуємо, " + firstName.value.trim() + "! Ваш запит прийнято. Ми зв'яжемося з вами найближчим часом.");
-      form.reset();
-    } else {
-      alert("Виправте, будь ласка, дані у формі:\n- " + errors.join("\n- "));
+    if (validateForm()) {
+      //замість анкети показуємо подяку
+      form.outerHTML = '<p class="form-done">Дякуємо! Ваш запит прийнято. Ми зв\'яжемося з вами найближчим часом.</p>';
     }
   });
   inputFields.forEach(field => {
@@ -83,7 +80,3 @@ function initializeModalForm(form) {
   });
 }
 window.initializeModalForm = initializeModalForm;
-const testform = document.getElementById("requestForm");
-if (testform) {
-  initializeModalForm(testform);
-}
