@@ -1,5 +1,5 @@
 //одна тачка
-const box = document.getElementById("carDetail");
+const box = document.getElementById("cardetail");
 // idшка
 const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
@@ -18,14 +18,14 @@ if (!car) {
     btn = '<p class="sold-label">Продано</p>';
   }
   box.innerHTML = `
-    <p><a href="cars.html">Назад до списку авто</a></p>
+    <p><a class="back-link" href="cars.html">Назад до списку авто</a></p>
     <div class="car-detail">
       <div class="gallery">
-        <div class="gallery-photo" id="galleryPhoto"></div>
+        <div class="gallery-photo" id="photo"></div>
         <div class="gallery-controls">
-          <button id="prevPhoto" class="btn btn-outline" type="button">Назад</button>
-          <span id="photoCounter"></span>
-          <button id="nextPhoto" class="btn btn-outline" type="button">Вперед</button>
+          <button id="prev" class="btn btn-outline" type="button">Назад</button>
+          <span id="counter"></span>
+          <button id="next" class="btn btn-outline" type="button">Вперед</button>
         </div>
       </div>
       <div class="car-info">
@@ -51,10 +51,10 @@ if (!car) {
     </div>
   `;
   //переключеніє
-  const photo = document.getElementById("galleryPhoto");
-  const prev = document.getElementById("prevPhoto");
-  const next = document.getElementById("nextPhoto");
-  const counter = document.getElementById("photoCounter");
+  const photo = document.getElementById("photo");
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const counter = document.getElementById("counter");
   let index = 0;
   function showphoto() {
     photo.innerHTML = '<img src="' + car.photos[index] + '" alt="' + car.name + '">';
