@@ -43,9 +43,17 @@ modal.addEventListener("click", (event) => {
     closemodal();
   }
 });
+//менюшка на тф
+const burger = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".main-nav");
+if (burger) {
+  burger.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+}
 //фільтри
 const dropdown = document.querySelector(".dropdown");
-const menuButton = document.getElementById("menuButton");
+const menuButton = document.getElementById("filterbtn");
 const menu = document.querySelector(".dropdown-menu");
 function closemenu() {
   menu.classList.remove("active");
